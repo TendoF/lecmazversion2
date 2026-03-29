@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecmaz Engineering Pvt — World Class Electrical & Solar Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#0a1628;line-height:1.6;overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;}
+
+:root{
+  --navy:#0a1628;
+  --navy2:#112240;
+  --navy3:#1a3a6b;
+  --gold:#c9a84c;
+  --gold2:#e8c96a;
+  --white:#fff;
+  --off:#f5f7fc;
+  --off2:#edf0f8;
+  --muted:#5a6a8a;
+  --border:#d4dced;
+  --fh:'Cormorant Garamond',serif;
+  --fb:'DM Sans',sans-serif;
+  --max:1280px;
+  --gap:clamp(20px,5vw,80px);
+  --sec:clamp(72px,10vw,128px);
+  --r:3px;
+}
+
+/* ─ UTILITY ─ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gap);}
+.lbl{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.lbl::before{content:'';width:30px;height:1px;background:var(--gold);display:block;}
+h2.big{font-family:var(--fh);font-size:clamp(2rem,5vw,3.8rem);font-weight:600;color:var(--navy);line-height:1.08;letter-spacing:-.02em;}
+h2.big em{font-style:italic;color:var(--gold);}
+h2.big-w{color:#fff;}
+.rule{width:44px;height:2px;background:var(--gold);margin:18px 0 30px;}
+.sub{font-size:.95rem;color:var(--muted);line-height:1.82;max-width:500px;}
+
+/* BUTTONS */
+.b-gold{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:var(--navy);padding:13px 30px;border-radius:var(--r);font-size:.86rem;font-weight:600;letter-spacing:.04em;border:1.5px solid var(--gold);transition:all .25s;}
+.b-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.3);}
+.b-nav{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;padding:12px 28px;border-radius:var(--r);font-size:.84rem;font-weight:600;border:1.5px solid var(--navy);transition:all .25s;}
+.b-nav:hover{background:var(--navy3);}
+.b-out{display:inline-flex;align-items:center;gap:9px;background:transparent;color:var(--navy);padding:12px 28px;border-radius:var(--r);font-size:.86rem;font-weight:500;border:1.5px solid var(--border);transition:all .25s;}
+.b-out:hover{border-color:var(--navy);color:var(--navy);}
+.b-out-w{color:#fff;border-color:rgba(255,255,255,.3);}
+.b-out-w:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6);color:#fff;}
+
+/* FADE */
+.fi{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+.fi2{opacity:0;transform:translateY(26px);transition:opacity .6s .15s ease,transform .6s .15s ease;}
+.fi2.vis{opacity:1;transform:translateY(0);}
+.fi3{opacity:0;transform:translateY(26px);transition:opacity .6s .28s ease,transform .6s .28s ease;}
+.fi3.vis{opacity:1;transform:translateY(0);}
+
+/* ══════════════════════
+   S1: TOPBAR
+══════════════════════ */
+#s-topbar{background:var(--navy);padding:9px var(--gap);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.tb-l,.tb-r{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+.tb-item{display:flex;align-items:center;gap:7px;font-size:.76rem;color:rgba(255,255,255,.55);}
+.tb-item i{color:var(--gold);font-size:.68rem;}
+.tb-item a{color:rgba(255,255,255,.55);transition:color .2s;}
+.tb-item a:hover{color:var(--gold);}
+
+/* ══════════════════════
+   S2: NAVBAR
+══════════════════════ */
+#s-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+#s-nav.scrolled{box-shadow:0 4px 32px rgba(10,22,40,.1);}
+.nb{max-width:var(--max);margin:0 auto;padding:0 var(--gap);display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px;}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.logo-sq{width:38px;height:38px;background:var(--navy);border-radius:var(--r);display:flex;align-items:center;justify-content:center;}
+.logo-sq i{color:var(--gold);font-size:.95rem;}
+.logo-text b{font-family:var(--fh);font-size:1.18rem;font-weight:700;color:var(--navy);display:block;line-height:1.1;}
+.logo-text small{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.nav-l{display:flex;align-items:center;}
+.nav-l a{padding:7px 14px;font-size:.85rem;font-weight:500;color:var(--navy);border-radius:var(--r);transition:all .2s;}
+.nav-l a:hover{background:var(--off);color:var(--navy3);}
+.nav-cta{display:flex;align-items:center;gap:7px;background:var(--navy);color:#fff;padding:9px 20px;border-radius:var(--r);font-size:.82rem;font-weight:600;border:none;white-space:nowrap;flex-shrink:0;transition:all .22s;}
+.nav-cta:hover{background:var(--navy3);}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:5px;cursor:pointer;}
+.ham span{width:23px;height:2px;background:var(--navy);border-radius:2px;display:block;transition:all .3s;}
+.mob-m{display:none;flex-direction:column;background:#fff;border-top:1px solid var(--off2);}
+.mob-m.open{display:flex;}
+.mob-m a{padding:13px var(--gap);font-size:.92rem;font-weight:500;color:var(--navy);border-bottom:1px solid var(--off2);}
+.mob-m .mc{margin:14px var(--gap) 18px;background:var(--navy);color:#fff;text-align:center;border-radius:var(--r);padding:13px;font-weight:600;border:none;}
+
+/* ══════════════════════
+   S3: HERO
+══════════════════════ */
+#s-hero{position:relative;min-height:93vh;display:flex;align-items:center;background:var(--navy);overflow:hidden;}
+.h-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1800&q=85') center/cover no-repeat;opacity:.17;}
+/* decorative ring */
+.h-ring{position:absolute;top:-15%;right:-8%;width:700px;height:700px;border-radius:50%;border:1px solid rgba(201,168,76,.1);pointer-events:none;}
+.h-ring::after{content:'';position:absolute;top:10%;left:10%;right:10%;bottom:10%;border-radius:50%;border:1px solid rgba(201,168,76,.06);}
+.h-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 var(--gap);width:100%;}
+.h-eyebrow{display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:26px;}
+.h-eyebrow::before{content:'';width:34px;height:1px;background:var(--gold);display:block;}
+#s-hero h1{font-family:var(--fh);font-size:clamp(3rem,7vw,5.8rem);font-weight:600;color:#fff;line-height:1.03;letter-spacing:-.02em;max-width:700px;margin-bottom:24px;}
+#s-hero h1 em{font-style:italic;color:var(--gold2);}
+.h-sub{font-size:.97rem;color:rgba(255,255,255,.58);max-width:460px;line-height:1.82;margin-bottom:42px;font-weight:300;}
+.h-acts{display:flex;gap:14px;flex-wrap:wrap;}
+/* Floating card */
+.h-card{position:absolute;bottom:44px;right:var(--gap);background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.28);backdrop-filter:blur(14px);padding:20px 26px;border-radius:var(--r);z-index:1;min-width:180px;}
+.h-card-num{font-family:var(--fh);font-size:2.6rem;font-weight:700;color:var(--gold2);line-height:1;}
+.h-card-lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:5px;}
+/* Scroll cue */
+.h-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.28);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;animation:sb 2.4s ease-in-out infinite;}
+@keyframes sb{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+
+/* ══════════════════════
+   S4: STATS
+══════════════════════ */
+#s-stats{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-g{max-width:var(--max);margin:0 auto;padding:0 var(--gap);display:grid;grid-template-columns:repeat(4,1fr);}
+.st{padding:36px 24px;border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.st:last-child{border-right:none;}
+.st-n{font-family:var(--fh);font-size:2.8rem;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.03em;}
+.st-n span{color:var(--gold);}
+.st-l{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:7px;}
+
+/* ══════════════════════
+   S5: WHY CHOOSE US
+══════════════════════ */
+#s-why{padding:var(--sec) var(--gap);}
+.why-w{max-width:var(--max);margin:0 auto;}
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.why-img{height:560px;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 80px rgba(10,22,40,.18);}
+.why-items{display:flex;flex-direction:column;gap:34px;margin-top:36px;}
+.wi{display:flex;gap:18px;align-items:flex-start;}
+.wi-num{width:42px;height:42px;min-width:42px;border:1.5px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:1.05rem;font-weight:700;color:var(--navy);}
+.wi h3{font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:6px;}
+.wi p{font-size:.83rem;color:var(--muted);line-height:1.74;}
+
+/* ══════════════════════
+   S6: DIVISIONS
+══════════════════════ */
+#s-div{background:var(--off);padding:var(--sec) var(--gap);}
+.div-w{max-width:var(--max);margin:0 auto;}
+.div-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:48px;}
+.div-g{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.dc{position:relative;height:500px;overflow:hidden;}
+.dc img{transition:transform .6s ease;}
+.dc:hover img{transform:scale(1.04);}
+.dc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,14,32,.92) 0%,rgba(5,14,32,.35) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 36px;transition:background .4s;}
+.dc:hover .dc-ov{background:linear-gradient(to top,rgba(5,14,32,.97) 0%,rgba(5,14,32,.5) 55%,transparent 100%);}
+.dc-tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-bottom:12px;align-self:flex-start;}
+.dc-ov h3{font-family:var(--fh);font-size:1.9rem;font-weight:600;color:#fff;line-height:1.15;margin-bottom:10px;}
+.dc-ov p{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.72;margin-bottom:22px;}
+.dc-lnk{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(201,168,76,.35);padding-bottom:2px;align-self:flex-start;transition:gap .3s,border-color .3s;}
+.dc:hover .dc-lnk{gap:13px;border-color:var(--gold);}
+
+/* ══════════════════════
+   S7: SERVICES
+══════════════════════ */
+#s-srv{padding:var(--sec) var(--gap);}
+.srv-w{max-width:var(--max);margin:0 auto;}
+.srv-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:48px;}
+.srv-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.sc{background:#fff;padding:34px 26px;display:flex;flex-direction:column;gap:14px;transition:background .3s;}
+.sc:hover{background:var(--navy);}
+.sc-ico{width:50px;height:50px;border:1.5px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--navy);transition:all .3s;}
+.sc:hover .sc-ico{border-color:rgba(255,255,255,.12);color:var(--gold);background:rgba(255,255,255,.05);}
+.sc h3{font-size:.97rem;font-weight:600;color:var(--navy);transition:color .3s;}
+.sc:hover h3{color:#fff;}
+.sc p{font-size:.81rem;color:var(--muted);line-height:1.72;transition:color .3s;}
+.sc:hover p{color:rgba(255,255,255,.5);}
+.sc-arr{color:var(--border);font-size:.8rem;margin-top:auto;transition:color .3s;}
+.sc:hover .sc-arr{color:var(--gold);}
+
+/* ══════════════════════
+   S8: ASSESSMENT CTA
+══════════════════════ */
+#s-cta{background:var(--navy);position:relative;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1600&q=80') center/cover no-repeat;opacity:.07;}
+.cta-in{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:var(--sec) var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.cta-bd .lbl{color:var(--gold);}
+.cta-bd .lbl::before{background:var(--gold);}
+.cta-bd h2{font-family:var(--fh);font-size:clamp(2rem,4.5vw,3.6rem);font-weight:600;color:#fff;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px;}
+.cta-bd p{color:rgba(255,255,255,.55);line-height:1.82;margin-bottom:34px;font-size:.92rem;}
+.cta-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:400px;}
+.cta-imgs>div{overflow:hidden;border-radius:var(--r);}
+.cta-imgs>div:first-child{grid-row:span 2;}
+.cta-imgs>div img{transition:transform .5s;}
+.cta-imgs>div:hover img{transform:scale(1.05);}
+
+/* ══════════════════════
+   S9: CALCULATOR
+══════════════════════ */
+#s-calc{background:var(--off);padding:var(--sec) var(--gap);}
+.calc-w{max-width:var(--max);margin:0 auto;}
+.calc-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.calc-box{background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 8px 48px rgba(10,22,40,.1);padding:40px 36px;}
+.calc-box h3{font-family:var(--fh);font-size:1.55rem;font-weight:600;color:var(--navy);margin-bottom:30px;}
+.cf{margin-bottom:26px;}
+.cf>label{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.cf>label span{color:var(--navy);font-weight:700;font-size:.9rem;text-transform:none;letter-spacing:0;}
+input[type=range]{width:100%;height:3px;border-radius:2px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,var(--navy) 50%,var(--border) 50%);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--navy);border:2.5px solid #fff;box-shadow:0 0 0 1px var(--navy);}
+.cr{background:var(--navy);border-radius:var(--r);padding:30px 28px;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.cri-l{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:5px;}
+.cri-v{font-family:var(--fh);font-size:1.95rem;font-weight:700;color:var(--gold2);line-height:1;}
+.cri-v small{font-size:.82rem;font-weight:400;}
+.calc-inf .sub{margin-top:14px;margin-bottom:28px;}
+.calc-feats{display:flex;flex-direction:column;gap:12px;margin-bottom:34px;}
+.cft{display:flex;align-items:center;gap:11px;font-size:.85rem;color:var(--navy);}
+.cft i{color:var(--gold);font-size:.8rem;flex-shrink:0;}
+
+/* ══════════════════════
+   S10: GALLERY
+══════════════════════ */
+#s-gal{padding:var(--sec) var(--gap);}
+.gal-w{max-width:var(--max);margin:0 auto;}
+.gal-hd{margin-bottom:44px;}
+.gal-g{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:255px 255px;gap:10px;}
+.gi{overflow:hidden;border-radius:var(--r);position:relative;}
+.gi img{transition:transform .55s ease;}
+.gi:hover img{transform:scale(1.06);}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,.72) 0%,transparent 60%);opacity:0;display:flex;align-items:flex-end;padding:18px;transition:opacity .32s;}
+.gi:hover .gi-ov{opacity:1;}
+.gi-ov span{color:#fff;font-size:.74rem;font-weight:500;letter-spacing:.06em;}
+.gi:nth-child(1){grid-column:span 5;grid-row:span 2;}
+.gi:nth-child(2){grid-column:span 4;}
+.gi:nth-child(3){grid-column:span 3;}
+.gi:nth-child(4){grid-column:span 3;}
+.gi:nth-child(5){grid-column:span 4;}
+.gal-more{margin-top:34px;text-align:center;}
+
+/* ══════════════════════
+   S11: FAQ
+══════════════════════ */
+#s-faq{background:var(--off);padding:var(--sec) var(--gap);}
+.faq-w{max-width:var(--max);margin:0 auto;}
+.faq-g{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start;}
+.faq-l{position:sticky;top:90px;}
+.faq-l .sub{margin-top:14px;margin-bottom:30px;}
+.faq-list{display:flex;flex-direction:column;}
+.fi-item{border-bottom:1px solid var(--border);}
+.fi-item:first-child{border-top:1px solid var(--border);}
+.fq{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;font-family:var(--fb);font-size:.92rem;font-weight:500;color:var(--navy);text-align:left;cursor:pointer;gap:14px;}
+.fq-ic{width:26px;height:26px;min-width:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.68rem;transition:all .3s;}
+.fq.active .fq-ic{background:var(--navy);color:#fff;border-color:var(--navy);transform:rotate(45deg);}
+.fa-ans{display:none;padding:0 0 20px;font-size:.85rem;color:var(--muted);line-height:1.8;max-width:90%;}
+.fa-ans.open{display:block;}
+
+/* ══════════════════════
+   S12: TESTIMONIALS
+══════════════════════ */
+#s-testi{background:var(--navy);overflow:hidden;position:relative;padding:var(--sec) var(--gap);}
+#s-testi::before{content:'"';position:absolute;top:-60px;left:var(--gap);font-family:var(--fh);font-size:30rem;font-weight:700;color:rgba(255,255,255,.02);line-height:1;pointer-events:none;}
+.testi-w{position:relative;z-index:1;max-width:var(--max);margin:0 auto;}
+.testi-g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;}
+.tc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:34px 30px;transition:background .3s,border-color .3s;}
+.tc:hover{background:rgba(255,255,255,.07);border-color:rgba(201,168,76,.22);}
+.tc-stars{display:flex;gap:4px;margin-bottom:18px;}
+.tc-stars i{color:var(--gold);font-size:.78rem;}
+.tc blockquote{font-family:var(--fh);font-size:1.12rem;font-weight:400;font-style:italic;color:rgba(255,255,255,.78);line-height:1.78;margin-bottom:26px;}
+.tc-auth{display:flex;align-items:center;gap:13px;}
+.tc-ava{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tc-ava i{color:rgba(255,255,255,.3);font-size:1.15rem;}
+.tc-name{font-size:.88rem;font-weight:600;color:#fff;}
+.tc-role{font-size:.72rem;color:rgba(255,255,255,.36);margin-top:2px;}
+
+/* ══════════════════════
+   S13: CONTACT + MAP
+══════════════════════ */
+#s-con{padding:var(--sec) var(--gap);}
+.con-w{max-width:var(--max);margin:0 auto;}
+.con-g{display:grid;grid-template-columns:1fr 1.45fr;gap:80px;align-items:start;}
+.con-info h3{font-family:var(--fh);font-size:1.85rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.con-info>p{font-size:.86rem;color:var(--muted);line-height:1.76;margin-bottom:34px;}
+.cir{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.cir-i{width:40px;height:40px;min-width:40px;background:var(--off);border-radius:var(--r);display:flex;align-items:center;justify-content:center;}
+.cir-i i{color:var(--navy);font-size:.88rem;}
+.cir h4{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:3px;}
+.cir p,.cir a{font-size:.88rem;color:var(--navy);}
+.cir a:hover{color:#1e4fa8;}
+.ci-soc{display:flex;gap:8px;margin:24px 0;}
+.cs{width:36px;height:36px;border-radius:var(--r);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.82rem;transition:all .22s;}
+.cs:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ci-hrs{border-top:1px solid var(--border);padding-top:20px;margin-top:4px;}
+.ci-hrs h4{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:12px;}
+.chr{display:flex;justify-content:space-between;font-size:.83rem;color:var(--navy);padding:7px 0;border-bottom:1px solid var(--off2);}
+.chr:last-child{border-bottom:none;}
+/* form */
+.con-form .lbl{margin-bottom:10px;}
+.con-form h3{font-family:var(--fh);font-size:1.85rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.con-form>p{font-size:.84rem;color:var(--muted);line-height:1.72;margin-bottom:28px;max-width:440px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fg label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+.fg input,.fg textarea,.fg select{padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--fb);font-size:.88rem;color:var(--navy);background:var(--off);outline:none;transition:border .22s,background .22s;width:100%;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--navy);background:#fff;}
+.fg textarea{resize:vertical;min-height:118px;}
+.cf-btn{width:100%;padding:14px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);font-family:var(--fb);font-size:.88rem;font-weight:600;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:all .25s;}
+.cf-btn:hover{background:var(--navy3);}
+.map-blk{border-top:1px solid var(--border);line-height:0;}
+.map-blk iframe{width:100%;height:420px;border:none;display:block;}
+
+/* ══════════════════════
+   S14: DISCUSS + FOOTER
+══════════════════════ */
+#s-disc{background:var(--gold);padding:clamp(44px,7vw,80px) var(--gap);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.disc-t{font-family:var(--fh);font-size:clamp(1.6rem,3.5vw,2.7rem);font-weight:600;color:var(--navy);line-height:1.18;}
+.disc-t em{font-style:italic;}
+.disc-btn{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;padding:14px 32px;border-radius:var(--r);font-size:.86rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .25s;}
+.disc-btn:hover{background:var(--navy3);transform:translateY(-2px);}
+footer{background:var(--navy);color:rgba(255,255,255,.6);}
+.ft{max-width:var(--max);margin:0 auto;padding:clamp(52px,8vw,96px) var(--gap) 44px;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:44px;}
+.ft-br p{font-size:.8rem;line-height:1.8;color:rgba(255,255,255,.38);max-width:255px;margin-top:18px;}
+.ft-logo{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.ft-logo .logo-sq{background:rgba(255,255,255,.07);}
+.ft-logo b{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:#fff;}
+.ft-logo small{color:rgba(255,255,255,.3);}
+.ftc h5{font-size:.67rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:18px;}
+.ftc ul{display:flex;flex-direction:column;gap:10px;}
+.ftc ul li a{font-size:.8rem;color:rgba(255,255,255,.38);transition:color .2s;}
+.ftc ul li a:hover{color:var(--gold);}
+.ftc-con li{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;margin-bottom:10px;color:rgba(255,255,255,.38);}
+.ftc-con li i{color:var(--gold);font-size:.72rem;margin-top:3px;flex-shrink:0;}
+.ft-bot{border-top:1px solid rgba(255,255,255,.06);padding:18px var(--gap);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:var(--max);margin:0 auto;}
+.ft-bot p{font-size:.73rem;color:rgba(255,255,255,.25);}
+
+/* WhatsApp float */
+.wa{position:fixed;bottom:26px;right:26px;z-index:999;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;box-shadow:0 6px 26px rgba(37,211,102,.4);transition:transform .25s,box-shadow .25s;}
+.wa:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,.5);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .srv-g{grid-template-columns:repeat(2,1fr);}
+  .ft{grid-template-columns:1fr 1fr;}
+  .div-g{grid-template-columns:1fr;}
+  .dc{height:380px;}
+  .calc-g{grid-template-columns:1fr;}
+}
+@media(max-width:900px){
+  .why-g{grid-template-columns:1fr;}
+  .why-img{height:340px;}
+  .cta-in{grid-template-columns:1fr;}
+  .faq-g{grid-template-columns:1fr;}
+  .faq-l{position:static;}
+  .testi-g{grid-template-columns:1fr;}
+  .con-g{grid-template-columns:1fr;}
+  .stats-g{grid-template-columns:repeat(2,1fr);}
+  .st:nth-child(2){border-right:none;}
+  .cta-imgs{height:260px;}
+  .gal-g{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gi{height:180px;}
+  .gi:nth-child(1),.gi:nth-child(2),.gi:nth-child(3),.gi:nth-child(4),.gi:nth-child(5){grid-column:span 1;grid-row:span 1;}
+}
+@media(max-width:768px){
+  .nav-l,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .tb-r{display:none;}
+  .h-card{display:none;}
+  .fr{grid-template-columns:1fr;}
+  #s-disc{flex-direction:column;}
+  .ft{grid-template-columns:1fr 1fr;}
+  .srv-g{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:520px){
+  .stats-g{grid-template-columns:1fr 1fr;}
+  .st{padding:22px 14px;}
+  .srv-g{grid-template-columns:1fr;}
+  .ft{grid-template-columns:1fr;}
+  #s-hero h1{font-size:2.3rem;}
+  .cr{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ S1: TOPBAR ══ -->
+<div id="s-topbar">
+  <div class="tb-l">
+    <div class="tb-item"><i class="fas fa-location-dot"></i> 16075, 40th Cl, Sunningdale, Harare</div>
+    <div class="tb-item"><i class="fas fa-envelope"></i> <a href="mailto:lecturemazhaka4@gmail.com">lecturemazhaka4@gmail.com</a></div>
+  </div>
+  <div class="tb-r">
+    <div class="tb-item"><i class="fas fa-clock"></i> Mon–Sat: 06:00–18:00</div>
+    <div class="tb-item"><i class="fas fa-phone"></i> <a href="tel:+263715581338">+263 71 558 1338</a></div>
+  </div>
+</div>
+
+<!-- ══ S2: NAVBAR ══ -->
+<nav id="s-nav">
+  <div class="nb">
+    <a href="#" class="logo">
+      <div class="logo-sq"><i class="fas fa-bolt"></i></div>
+      <div class="logo-text"><b>Lecmaz Engineering</b><small>Smart Power Solutions</small></div>
+    </a>
+    <ul class="nav-l">
+      <li><a href="#s-why">About</a></li>
+      <li><a href="#s-srv">Services</a></li>
+      <li><a href="#s-calc">Calculator</a></li>
+      <li><a href="#s-gal">Gallery</a></li>
+      <li><a href="#s-con">Contact</a></li>
+    </ul>
+    <a href="tel:+263715581338" class="nav-cta"><i class="fas fa-phone"></i> +263 71 558 1338</a>
+    <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob-m" id="mobm">
+    <a href="#s-why">About</a>
+    <a href="#s-srv">Services</a>
+    <a href="#s-calc">Calculator</a>
+    <a href="#s-gal">Gallery</a>
+    <a href="#s-con">Contact</a>
+    <a href="tel:+263715581338" class="mc">Call: +263 71 558 1338</a>
+  </div>
+</nav>
+
+<!-- ══ S3: HERO ══ -->
+<section id="s-hero">
+  <div class="h-bg"></div>
+  <div class="h-ring"></div>
+  <div class="h-inner">
+    <div class="h-eyebrow">Harare's Premier Electrical Engineers</div>
+    <h1>Power Your World.<br><em>Without Compromise.</em></h1>
+    <p class="h-sub">World-class solar installations, electrical engineering, and energy storage solutions — built for homes, businesses, and industries across Zimbabwe.</p>
+    <div class="h-acts">
+      <a href="#s-con" class="b-gold"><i class="fas fa-paper-plane"></i> Get a Free Quote</a>
+      <a href="#s-srv" class="b-out b-out-w">Our Services <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+  <div class="h-card">
+    <div class="h-card-num">500+</div>
+    <div class="h-card-lbl">Projects Completed</div>
+  </div>
+  <div class="h-scroll"><i class="fas fa-chevron-down"></i> Scroll</div>
+</section>
+
+<!-- ══ S4: STATS ══ -->
+<div id="s-stats">
+  <div class="stats-g">
+    <div class="st fi"><div class="st-n">10<span>+</span></div><div class="st-l">Years Experience</div></div>
+    <div class="st fi2"><div class="st-n">500<span>+</span></div><div class="st-l">Projects Delivered</div></div>
+    <div class="st fi3"><div class="st-n">100<span>%</span></div><div class="st-l">Client Satisfaction</div></div>
+    <div class="st fi"><div class="st-n">24<span>/7</span></div><div class="st-l">Technical Support</div></div>
+  </div>
+</div>
+
+<!-- ══ S5: WHY CHOOSE US ══ -->
+<section id="s-why">
+  <div class="why-w wrap">
+    <div class="why-g">
+      <div class="why-img fi">
+        <img src="solarbout.png" alt="Solar installation by Lecmaz Engineering team" loading="lazy">
+      </div>
+      <div class="fi2">
+        <span class="lbl">Why Choose Us</span>
+        <h2 class="big">Engineering Excellence,<br>Delivered Every Time.</h2>
+        <div class="rule"></div>
+        <div class="why-items">
+          <div class="wi">
+            <div class="wi-num">01</div>
+            <div><h3>International-Grade Products</h3><p>We source and supply only certified, top-tier solar panels, lithium batteries, and hybrid inverters from leading global manufacturers. Zero compromise on component quality.</p></div>
+          </div>
+          <div class="wi">
+            <div class="wi-num">02</div>
+            <div><h3>Certified Engineering Team</h3><p>Our qualified electrical engineers deliver every project on time, within budget, and to the highest technical specification — backed by years of hands-on Zimbabwean experience.</p></div>
+          </div>
+          <div class="wi">
+            <div class="wi-num">03</div>
+            <div><h3>End-to-End Project Ownership</h3><p>From the first site assessment through design, procurement, installation, commissioning, and ongoing maintenance — we own every step. You don't coordinate anyone else.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S6: DIVISIONS ══ -->
+<section id="s-div">
+  <div class="div-w">
+    <div class="div-hd fi">
+      <div>
+        <span class="lbl">Our Divisions</span>
+        <h2 class="big">Excellence at Every<br><em>Scale of Energy Need.</em></h2>
+      </div>
+      <a href="#s-con" class="b-out">View All Services <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="div-g fi2">
+      <div class="dc">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=900&q=85" alt="Residential solar rooftop installation" loading="lazy">
+        <div class="dc-ov">
+          <span class="dc-tag">Residential</span>
+          <h3>Lecmaz Home Energy</h3>
+          <p>Scalable home solar kits, compact battery systems, and full residential installations — designed to cut electricity costs and deliver genuine energy independence for families across Zimbabwe.</p>
+          <a href="#s-con" class="dc-lnk">Discover More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc">
+        <img src="fott1.png" alt="Commercial industrial energy system" loading="lazy">
+        <div class="dc-ov">
+          <span class="dc-tag">Commercial & Industrial</span>
+          <h3>Lecmaz Industrial Projects</h3>
+          <p>Large-scale solar arrays, grid-tied systems, and industrial battery storage — engineered to drive operational efficiency and deliver measurable ROI for businesses and factories.</p>
+          <a href="#s-con" class="dc-lnk">Discover More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S7: SERVICES ══ -->
+<section id="s-srv">
+  <div class="srv-w wrap">
+    <div class="srv-hd fi">
+      <div>
+        <span class="lbl">What We Offer</span>
+        <h2 class="big">Our Services</h2>
+      </div>
+      <p class="sub" style="margin-top:0;">From a single panel to a full industrial microgrid — we deliver.</p>
+    </div>
+    <div class="srv-g fi2">
+      <div class="sc">
+        <div class="sc-ico"><i class="fas fa-solar-panel"></i></div>
+        <h3>Solar PV Installation</h3>
+        <p>Professional design, supply, and installation of solar photovoltaic systems for all sizes — from residential rooftops to large commercial ground-mounted arrays.</p>
+        <div class="sc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      </div>
+      <div class="sc">
+        <div class="sc-ico"><i class="fas fa-battery-full"></i></div>
+        <h3>Battery Backup Systems</h3>
+        <p>Lithium iron phosphate and gel battery systems paired with smart hybrid inverters — delivering uninterrupted power even during the worst load shedding.</p>
+        <div class="sc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      </div>
+      <div class="sc">
+        <div class="sc-ico"><i class="fas fa-plug-circle-check"></i></div>
+        <h3>Electrical Engineering</h3>
+        <p>Full-scope electrical consulting, distribution board upgrades, industrial wiring, and safety compliance — carried out by fully certified engineers.</p>
+        <div class="sc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      </div>
+      <div class="sc">
+        <div class="sc-ico"><i class="fas fa-chart-line"></i></div>
+        <h3>Energy Auditing</h3>
+        <p>In-depth site energy audits that identify waste, benchmark consumption, and produce a prioritised roadmap to meaningfully reduce your electricity costs.</p>
+        <div class="sc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S8: FREE ASSESSMENT CTA ══ -->
+<div id="s-cta">
+  <div class="cta-bg"></div>
+  <div class="cta-in">
+    <div class="cta-bd fi">
+      <span class="lbl">What Can We Do For You?</span>
+      <h2>Request a Free<br>Site Assessment.</h2>
+      <p>Our certified engineers will visit your site, evaluate your energy needs, and deliver a fully customised proposal — completely free, zero obligation. Just expert advice.</p>
+      <a href="#s-con" class="b-gold"><i class="fas fa-phone-alt"></i> Talk To Us</a>
+    </div>
+    <div class="cta-imgs fi2">
+      <div><img src="https://images.unsplash.com/photo-1595437193398-f24279553f4f?w=700&q=85" alt="Aerial view of solar installation" loading="lazy"></div>
+      <div><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=500&q=85" alt="Solar panel array close up" loading="lazy"></div>
+      <div><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&q=85" alt="Solar array on rooftop" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S9: SOLAR SAVINGS CALCULATOR ══ -->
+<section id="s-calc">
+  <div class="calc-w">
+    <div class="calc-g">
+      <div class="calc-inf fi">
+        <span class="lbl">Solar Savings Calculator</span>
+        <h2 class="big">How Much Could<br><em>You Save?</em></h2>
+        <div class="rule"></div>
+        <p class="sub">Adjust the sliders to match your current energy situation. Our calculator estimates your monthly savings, payback period, and 25-year return on investment in real time.</p>
+        <div class="calc-feats">
+          <div class="cft"><i class="fas fa-check-circle"></i> Based on current Zimbabwe electricity tariffs</div>
+          <div class="cft"><i class="fas fa-check-circle"></i> Accounts for load shedding impact</div>
+          <div class="cft"><i class="fas fa-check-circle"></i> Includes battery backup value</div>
+          <div class="cft"><i class="fas fa-check-circle"></i> No personal data required</div>
+        </div>
+        <a href="#s-con" class="b-nav">Get a Precise Quote <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="calc-box fi2">
+        <h3>Your Energy Profile</h3>
+        <div class="cf">
+          <label>Monthly Electricity Bill <span id="bv">$120</span></label>
+          <input type="range" id="rb" min="20" max="600" value="120" step="10">
+        </div>
+        <div class="cf">
+          <label>Daily Load Shedding Hours <span id="sv">8 hrs</span></label>
+          <input type="range" id="rs" min="0" max="18" value="8" step="1">
+        </div>
+        <div class="cf">
+          <label>System Size <span id="kv">3 kW</span></label>
+          <input type="range" id="rk" min="1" max="20" value="3" step="1">
+        </div>
+        <div class="cr">
+          <div><div class="cri-l">Monthly Savings</div><div class="cri-v" id="rm">$0</div></div>
+          <div><div class="cri-l">Annual Savings</div><div class="cri-v" id="ra">$0</div></div>
+          <div><div class="cri-l">Payback Period</div><div class="cri-v" id="rp">0 <small>yrs</small></div></div>
+          <div><div class="cri-l">25-Year ROI</div><div class="cri-v" id="rr">0<small>%</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S10: GALLERY ══ -->
+<section id="s-gal">
+  <div class="gal-w wrap">
+    <div class="gal-hd fi">
+      <span class="lbl">Our Work</span>
+      <h2 class="big">Project Gallery</h2>
+    </div>
+    <div class="gal-g fi2">
+      <div class="gi">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=85" alt="Large commercial solar farm" loading="lazy">
+        <div class="gi-ov"><span>Commercial Solar Farm</span></div>
+      </div>
+      <div class="gi">
+        <img src="fott.png" alt="Rooftop solar installation" loading="lazy">
+        <div class="gi-ov"><span>Residential Rooftop</span></div>
+      </div>
+      <div class="gi">
+        <img src="fott1.png" alt="Solar panel array" loading="lazy">
+        <div class="gi-ov"><span>Ground-Mounted Array</span></div>
+      </div>
+      <div class="gi">
+        <img src="fott2.png" alt="Electrical engineering work" loading="lazy">
+        <div class="gi-ov"><span>Electrical Engineering</span></div>
+      </div>
+      <div class="gi">
+        <img src="solarbout.png" alt="Industrial solar project" loading="lazy">
+        <div class="gi-ov"><span>Industrial Project</span></div>
+      </div>
+    </div>
+    <div class="gal-more fi3"><a href="#s-con" class="b-out">Request a Site Visit <i class="fas fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- ══ S11: FAQ ══ -->
+<section id="s-faq">
+  <div class="faq-w wrap">
+    <div class="faq-g">
+      <div class="faq-l fi">
+        <span class="lbl">FAQ</span>
+        <h2 class="big" style="font-size:clamp(1.8rem,3.2vw,2.7rem);">Common Questions,<br><em>Answered.</em></h2>
+        <div class="rule"></div>
+        <p class="sub">Everything you need to know about working with Lecmaz Engineering. Don't see your question? Just call us directly.</p>
+        <a href="#s-con" class="b-nav" style="margin-top:4px;">Ask Us Directly <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="faq-list fi2">
+        <div class="fi-item">
+          <button class="fq active" onclick="tfaq(this)">What types of projects do you handle?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans open">We handle residential solar installations, commercial and industrial solar projects, battery backup systems, electrical engineering and distribution board work, and full energy audits — from small homes to large factories across Zimbabwe.</div>
+        </div>
+        <div class="fi-item">
+          <button class="fq" onclick="tfaq(this)">How much does a solar installation cost?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans">Our starter residential systems begin from around US$995. Larger systems are quoted based on your specific load profile. We provide fully itemised, no-obligation quotes after a free site assessment — so you always know exactly what you're getting.</div>
+        </div>
+        <div class="fi-item">
+          <button class="fq" onclick="tfaq(this)">Do you manage the full installation process?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans">Yes — end to end. We handle consultation, site survey, system design, equipment procurement, installation, commissioning, testing, and ongoing maintenance. You don't need to coordinate anyone else.</div>
+        </div>
+        <div class="fi-item">
+          <button class="fq" onclick="tfaq(this)">How long does a residential installation take?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans">Most residential jobs take 1–3 days. Commercial and industrial installations typically take 1–4 weeks, depending on system size, site conditions, and permitting.</div>
+        </div>
+        <div class="fi-item">
+          <button class="fq" onclick="tfaq(this)">What warranties do you offer?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans">Solar panels carry a 25-year manufacturer performance warranty. Inverters and batteries carry 5–10 year warranties. Our workmanship (labour) warranty is 2 years on all installations. Full warranty documentation is provided at handover.</div>
+        </div>
+        <div class="fi-item">
+          <button class="fq" onclick="tfaq(this)">How do I get started?<span class="fq-ic"><i class="fas fa-plus"></i></span></button>
+          <div class="fa-ans">Call, WhatsApp, or fill in the contact form below. We'll arrange a free site assessment, conduct a full load analysis, and deliver a detailed quotation — at no cost and with zero obligation to proceed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S12: TESTIMONIALS ══ -->
+<section id="s-testi">
+  <div class="testi-w">
+    <span class="lbl fi">Client Testimonials</span>
+    <h2 class="big big-w fi2">What Our Customers Say</h2>
+    <div class="testi-g">
+      <div class="tc fi">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"It has been a genuine pleasure working with Lecmaz Engineering. Their technical knowledge is outstanding and they went well above and beyond to deliver our installation on time and within budget. Outstanding service — I cannot recommend them highly enough."</blockquote>
+        <div class="tc-auth">
+          <div class="tc-ava"><i class="fas fa-user"></i></div>
+          <div><div class="tc-name">Tendai R. Moyo</div><div class="tc-role">Operations Manager, Harare</div></div>
+        </div>
+      </div>
+      <div class="tc fi2">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"The Lecmaz team was professional, efficient, and highly competent — from the initial negotiation right through to commissioning and follow-up. We would, without hesitation, recommend Lecmaz Engineering to any organisation seeking quality solar or electrical solutions."</blockquote>
+        <div class="tc-auth">
+          <div class="tc-ava"><i class="fas fa-user"></i></div>
+          <div><div class="tc-name">Chiedza N. Dube</div><div class="tc-role">Director, Energy Division</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S13: CONTACT + MAP ══ -->
+<section id="s-con">
+  <div class="con-w wrap">
+    <div class="con-g">
+      <div class="con-info fi">
+        <span class="lbl">Get In Touch</span>
+        <h3>Contact Info</h3>
+        <p>We're here Monday to Saturday. Reach us by phone, WhatsApp, or email — or fill in the form and we'll call back within the hour.</p>
+        <div class="cir"><div class="cir-i"><i class="fas fa-phone"></i></div><div><h4>Phone</h4><a href="tel:+263715581338">+263 71 558 1338</a></div></div>
+        <div class="cir"><div class="cir-i"><i class="fas fa-phone-volume"></i></div><div><h4>Alternate</h4><a href="tel:+263867700882">+263 86 770 08828</a></div></div>
+        <div class="cir"><div class="cir-i"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:lecturemazhaka4@gmail.com">lecturemazhaka4@gmail.com</a></div></div>
+        <div class="cir"><div class="cir-i"><i class="fas fa-map-marker-alt"></i></div><div><h4>Office</h4><p>16075, 43H3+68, 40th Cl, Sunningdale, Harare, Zimbabwe</p></div></div>
+        <div class="ci-soc">
+          <a href="#" class="cs"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="cs"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="cs"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="cs"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/263715581338" class="cs" style="background:#25d366;color:#fff;border-color:#25d366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="ci-hrs">
+          <h4>Opening Hours</h4>
+          <div class="chr"><span>Monday – Friday</span><span>06:00 – 18:00</span></div>
+          <div class="chr"><span>Saturday</span><span>06:00 – 18:00</span></div>
+          <div class="chr"><span>Sunday</span><span>Closed</span></div>
+        </div>
+      </div>
+      <div class="con-form fi2">
+        <span class="lbl">Send a Message</span>
+        <h3>Send Us a Message</h3>
+        <p>We're committed to delivering the best solutions tailored to your specific requirements. Our team responds within one business hour.</p>
+        <div class="fr">
+          <div class="fg"><label>Name *</label><input type="text" placeholder="Your full name"></div>
+          <div class="fg"><label>Email *</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Phone *</label><input type="tel" placeholder="+263 ..."></div>
+          <div class="fg"><label>Company</label><input type="text" placeholder="Company name (optional)"></div>
+        </div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Solar PV Installation</option>
+            <option>Battery Backup System</option>
+            <option>Electrical Engineering</option>
+            <option>Energy Audit</option>
+            <option>Product Purchase</option>
+            <option>Free Site Assessment</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us about your energy requirements..."></textarea></div>
+        <button class="cf-btn">Send Message &nbsp;<i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="map-blk">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15193.8!2d30.96!3d-17.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4e58f14bdb1%3A0x1b!2sSunningdale%2C%20Harare%2C%20Zimbabwe!5e0!3m2!1sen!2szw!4v1711800000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lecmaz Engineering Location"></iframe>
+  </div>
+</section>
+
+<!-- ══ S14: DISCUSS + FOOTER ══ -->
+<div id="s-disc">
+  <div class="disc-t">Ready to take control of <em>your energy?</em><br>Let's build something great together.</div>
+  <a href="#s-con" class="disc-btn">Let's Discuss <i class="fas fa-arrow-up-right-from-square"></i></a>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-br">
+      <div class="ft-logo">
+        <div class="logo-sq"><i class="fas fa-bolt"></i></div>
+        <div class="logo-text"><b>Lecmaz Engineering</b><small>Smart Power Solutions</small></div>
+      </div>
+      <p>Lecmaz Engineering Pvt is an electrical power engineering company based in Harare, Zimbabwe — delivering world-class solar and electrical services for residential, commercial, and industrial clients since 2014.</p>
+    </div>
+    <div class="ftc">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#s-why">About Us</a></li>
+        <li><a href="#s-srv">Services</a></li>
+        <li><a href="#s-gal">Gallery</a></li>
+        <li><a href="#s-con">Contact Us</a></li>
+        <li><a href="#s-cta">Free Assessment</a></li>
+      </ul>
+    </div>
+    <div class="ftc">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#s-srv">Solar PV Installation</a></li>
+        <li><a href="#s-srv">Battery Backup Systems</a></li>
+        <li><a href="#s-srv">Electrical Engineering</a></li>
+        <li><a href="#s-srv">Energy Auditing</a></li>
+        <li><a href="#s-calc">Savings Calculator</a></li>
+      </ul>
+    </div>
+    <div class="ftc">
+      <h5>Contact</h5>
+      <ul class="ftc-con">
+        <li><i class="fas fa-location-dot"></i> 16075, 40th Cl, Sunningdale, Harare</li>
+        <li><i class="fas fa-envelope"></i> lecturemazhaka4@gmail.com</li>
+        <li><i class="fas fa-phone"></i> +263 71 558 1338</li>
+        <li><i class="fas fa-phone"></i> +263 86 770 08828</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 Lecmaz Engineering Pvt — All Rights Reserved</p>
+    <p>Built for the engineering industry.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/263715581338" class="wa" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+/* NAV SCROLL */
+window.addEventListener('scroll',()=>{document.getElementById('s-nav').classList.toggle('scrolled',scrollY>60);});
+/* HAMBURGER */
+document.getElementById('ham').addEventListener('click',()=>{document.getElementById('mobm').classList.toggle('open');});
+document.querySelectorAll('.mob-m a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobm').classList.remove('open')));
+/* FAQ */
+function tfaq(btn){
+  const a=btn.nextElementSibling,open=a.classList.contains('open');
+  document.querySelectorAll('.fa-ans').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.fq').forEach(x=>x.classList.remove('active'));
+  if(!open){a.classList.add('open');btn.classList.add('active');}
+}
+/* CALCULATOR */
+function upd(){
+  const b=+document.getElementById('rb').value;
+  const s=+document.getElementById('rs').value;
+  const k=+document.getElementById('rk').value;
+  document.getElementById('bv').textContent='$'+b;
+  document.getElementById('sv').textContent=s+' hrs';
+  document.getElementById('kv').textContent=k+' kW';
+  const savings=Math.round(b*0.74+s*4.2);
+  const annual=savings*12;
+  const cost=k*920;
+  const pb=+(cost/annual).toFixed(1);
+  const roi=Math.round(((annual*25-cost)/cost)*100);
+  document.getElementById('rm').textContent='$'+savings;
+  document.getElementById('ra').textContent='$'+annual.toLocaleString();
+  document.getElementById('rp').innerHTML=pb+' <small>yrs</small>';
+  document.getElementById('rr').innerHTML=roi+'<small>%</small>';
+  ['rb','rs','rk'].forEach(id=>{
+    const el=document.getElementById(id);
+    const pct=((el.value-el.min)/(el.max-el.min))*100;
+    el.style.background=`linear-gradient(to right,var(--navy) 0%,var(--navy) ${pct}%,var(--border) ${pct}%,var(--border) 100%)`;
+  });
+}
+['rb','rs','rk'].forEach(id=>document.getElementById(id).addEventListener('input',upd));
+upd();
+/* SCROLL FADE */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.fi,.fi2,.fi3').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
